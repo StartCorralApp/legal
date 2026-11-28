@@ -1,0 +1,70 @@
+/* Start Corral's privacy, terms and support pages. System fonts only, so
+   reading the privacy policy doesn't send anything to a font service. */
+:root {
+  --paper: #FBFAF8; --panel: #FFFFFF; --rule: #E4E2DD;
+  --ink: #17181B; --ink-2: #4A4D55; --ink-3: #74777F;
+  --accent: #4B4AC4;
+  --flag: #8A5A00; --flag-wash: #FDF4E3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111214; --panel: #191A1D; --rule: #2B2D31;
+    --ink: #F2F1EE; --ink-2: #B4B7BE; --ink-3: #868A92;
+    --accent: #9D9CF0;
+    --flag: #E0A94A; --flag-wash: #241D10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111214; --panel: #191A1D; --rule: #2B2D31;
+  --ink: #F2F1EE; --ink-2: #B4B7BE; --ink-3: #868A92;
+  --accent: #9D9CF0;
+  --flag: #E0A94A; --flag-wash: #241D10;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 660px; margin: 0 auto;
+  padding: 48px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px));
+}
+header { border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 32px; }
+.eyebrow {
+  margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 0; text-wrap: balance; }
+.updated { font-size: 15px; color: var(--ink-3); margin: 12px 0 0; }
+h2 { font-size: clamp(20px, 3.4vw, 23px); line-height: 1.25; letter-spacing: -.01em; margin: 44px 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 1.35; margin: 26px 0 6px; }
+p { margin: 0 0 16px; }
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+strong { font-weight: 600; }
+a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+
+.summary {
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 22px 24px; margin-bottom: 8px;
+}
+.summary h2 { margin-top: 0; font-size: 19px; }
+.summary ul { margin-bottom: 0; }
+
+.note {
+  background: var(--flag-wash); border-left: 3px solid var(--flag);
+  padding: 14px 18px; margin: 22px 0; border-radius: 0 8px 8px 0; font-size: 16px;
+}
+
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; margin: 0 0 20px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+.links { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
